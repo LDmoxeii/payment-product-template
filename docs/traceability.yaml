@@ -1,0 +1,362 @@
+schema_version: 1
+project: payment-product-template
+description: 支付业务需求追踪矩阵（框架无关模板）
+usage: |
+  本文件维护业务规则（PAY-BR-*）与验收场景（PAY-AC-*）之间的机器可读映射。
+  框架验证方实现相应能力并取得可复核证据后，将对应条目状态更新为 verified；
+  未开始实现或仅有需求评审的条目保持 planned/not-built。
+status_vocabulary:
+  planned: target mapping exists but implementation has not started
+  not-built: no implementation or verifiable evidence exists
+  verified: implementation evidence has been produced and reviewed
+requirements:
+  PAY-BR-001:
+    source: docs/business/rules.md#pay-br-001
+    acceptance_ids: [PAY-AC-001, PAY-AC-002, PAY-AC-003]
+    status: planned
+  PAY-BR-002:
+    source: docs/business/rules.md#pay-br-002
+    acceptance_ids: [PAY-AC-002, PAY-AC-003]
+    status: planned
+  PAY-BR-003:
+    source: docs/business/rules.md#pay-br-003
+    acceptance_ids: [PAY-AC-011]
+    status: planned
+  PAY-BR-004:
+    source: docs/business/rules.md#pay-br-004
+    acceptance_ids: [PAY-AC-005]
+    status: planned
+  PAY-BR-005:
+    source: docs/business/rules.md#pay-br-005
+    acceptance_ids: [PAY-AC-026]
+    status: planned
+  PAY-BR-006:
+    source: docs/business/rules.md#pay-br-006
+    acceptance_ids: [PAY-AC-068]
+    status: planned
+  PAY-BR-010:
+    source: docs/business/rules.md#pay-br-010
+    acceptance_ids: [PAY-AC-012]
+    status: planned
+  PAY-BR-011:
+    source: docs/business/rules.md#pay-br-011
+    acceptance_ids: [PAY-AC-013]
+    status: planned
+  PAY-BR-012:
+    source: docs/business/rules.md#pay-br-012
+    acceptance_ids: [PAY-AC-012, PAY-AC-020, PAY-AC-027, PAY-AC-040, PAY-AC-060]
+    status: planned
+  PAY-BR-013:
+    source: docs/business/rules.md#pay-br-013
+    acceptance_ids: [PAY-AC-060]
+    status: planned
+  PAY-BR-014:
+    source: docs/business/rules.md#pay-br-014
+    acceptance_ids: [PAY-AC-014, PAY-AC-060]
+    status: planned
+  PAY-BR-015:
+    source: docs/business/rules.md#pay-br-015
+    acceptance_ids: [PAY-AC-060]
+    status: planned
+  PAY-BR-020:
+    source: docs/business/rules.md#pay-br-020
+    acceptance_ids: [PAY-AC-001, PAY-AC-084]
+    status: planned
+  PAY-BR-021:
+    source: docs/business/rules.md#pay-br-021
+    acceptance_ids: [PAY-AC-004, PAY-AC-010, PAY-AC-083]
+    status: planned
+  PAY-BR-022:
+    source: docs/business/rules.md#pay-br-022
+    acceptance_ids: [PAY-AC-010]
+    status: planned
+  PAY-BR-023:
+    source: docs/business/rules.md#pay-br-023
+    acceptance_ids: [PAY-AC-005, PAY-AC-015]
+    status: planned
+  PAY-BR-024:
+    source: docs/business/rules.md#pay-br-024
+    acceptance_ids: [PAY-AC-006]
+    status: planned
+  PAY-BR-025:
+    source: docs/business/rules.md#pay-br-025
+    acceptance_ids: [PAY-AC-016]
+    status: planned
+  PAY-BR-026:
+    source: docs/business/rules.md#pay-br-026
+    acceptance_ids: [PAY-AC-007, PAY-AC-008]
+    status: planned
+  PAY-BR-027:
+    source: docs/business/rules.md#pay-br-027
+    acceptance_ids: [PAY-AC-009]
+    status: planned
+  PAY-BR-028:
+    source: docs/business/rules.md#pay-br-028
+    acceptance_ids: [PAY-AC-017]
+    status: planned
+  PAY-BR-030:
+    source: docs/business/rules.md#pay-br-030
+    acceptance_ids: [PAY-AC-020, PAY-AC-027]
+    status: planned
+  PAY-BR-031:
+    source: docs/business/rules.md#pay-br-031
+    acceptance_ids: [PAY-AC-020, PAY-AC-021, PAY-AC-022, PAY-AC-023]
+    status: planned
+  PAY-BR-032:
+    source: docs/business/rules.md#pay-br-032
+    acceptance_ids: [PAY-AC-023]
+    status: planned
+  PAY-BR-033:
+    source: docs/business/rules.md#pay-br-033
+    acceptance_ids: [PAY-AC-028]
+    status: planned
+  PAY-BR-034:
+    source: docs/business/rules.md#pay-br-034
+    acceptance_ids: [PAY-AC-024, PAY-AC-025]
+    status: planned
+  PAY-BR-035:
+    source: docs/business/rules.md#pay-br-035
+    acceptance_ids: [PAY-AC-029]
+    status: planned
+  PAY-BR-036:
+    source: docs/business/rules.md#pay-br-036
+    acceptance_ids: [PAY-AC-082]
+    status: planned
+  PAY-BR-040:
+    source: docs/business/rules.md#pay-br-040
+    acceptance_ids: [PAY-AC-040, PAY-AC-045]
+    status: planned
+  PAY-BR-041:
+    source: docs/business/rules.md#pay-br-041
+    acceptance_ids: [PAY-AC-040, PAY-AC-041, PAY-AC-042, PAY-AC-043, PAY-AC-044, PAY-AC-045, PAY-AC-047, PAY-AC-082]
+    status: planned
+  PAY-BR-042:
+    source: docs/business/rules.md#pay-br-042
+    acceptance_ids: [PAY-AC-040, PAY-AC-043, PAY-AC-044]
+    status: planned
+  PAY-BR-043:
+    source: docs/business/rules.md#pay-br-043
+    acceptance_ids: [PAY-AC-041, PAY-AC-042, PAY-AC-043]
+    status: planned
+  PAY-BR-044:
+    source: docs/business/rules.md#pay-br-044
+    acceptance_ids: [PAY-AC-044, PAY-AC-045, PAY-AC-047, PAY-AC-082]
+    status: planned
+  PAY-BR-045:
+    source: docs/business/rules.md#pay-br-045
+    acceptance_ids: [PAY-AC-041, PAY-AC-043, PAY-AC-061]
+    status: planned
+  PAY-BR-046:
+    source: docs/business/rules.md#pay-br-046
+    acceptance_ids: [PAY-AC-046]
+    status: planned
+  PAY-BR-050:
+    source: docs/business/rules.md#pay-br-050
+    acceptance_ids: [PAY-AC-060, PAY-AC-068]
+    status: planned
+  PAY-BR-051:
+    source: docs/business/rules.md#pay-br-051
+    acceptance_ids: [PAY-AC-062]
+    status: planned
+  PAY-BR-052:
+    source: docs/business/rules.md#pay-br-052
+    acceptance_ids: [PAY-AC-060, PAY-AC-083]
+    status: planned
+  PAY-BR-053:
+    source: docs/business/rules.md#pay-br-053
+    acceptance_ids: [PAY-AC-067]
+    status: planned
+  PAY-BR-054:
+    source: docs/business/rules.md#pay-br-054
+    acceptance_ids: [PAY-AC-064]
+    status: planned
+  PAY-BR-055:
+    source: docs/business/rules.md#pay-br-055
+    acceptance_ids: [PAY-AC-065]
+    status: planned
+  PAY-BR-056:
+    source: docs/business/rules.md#pay-br-056
+    acceptance_ids: [PAY-AC-066]
+    status: planned
+  PAY-BR-060:
+    source: docs/business/rules.md#pay-br-060
+    acceptance_ids: [PAY-AC-080]
+    status: planned
+  PAY-BR-061:
+    source: docs/business/rules.md#pay-br-061
+    acceptance_ids: [PAY-AC-044, PAY-AC-082, PAY-AC-086]
+    status: planned
+  PAY-BR-062:
+    source: docs/business/rules.md#pay-br-062
+    acceptance_ids: [PAY-AC-047, PAY-AC-082]
+    status: planned
+  PAY-BR-063:
+    source: docs/business/rules.md#pay-br-063
+    acceptance_ids: [PAY-AC-007, PAY-AC-040, PAY-AC-060, PAY-AC-085]
+    status: planned
+  PAY-BR-064:
+    source: docs/business/rules.md#pay-br-064
+    acceptance_ids: [PAY-AC-084]
+    status: planned
+
+acceptance:
+  PAY-AC-001:
+    source: docs/acceptance/scenarios.md#pay-ac-001
+    status: planned
+  PAY-AC-002:
+    source: docs/acceptance/scenarios.md#pay-ac-002
+    status: planned
+  PAY-AC-003:
+    source: docs/acceptance/scenarios.md#pay-ac-003
+    status: planned
+  PAY-AC-004:
+    source: docs/acceptance/scenarios.md#pay-ac-004
+    status: planned
+  PAY-AC-005:
+    source: docs/acceptance/scenarios.md#pay-ac-005
+    status: planned
+  PAY-AC-006:
+    source: docs/acceptance/scenarios.md#pay-ac-006
+    status: planned
+  PAY-AC-007:
+    source: docs/acceptance/scenarios.md#pay-ac-007
+    status: planned
+  PAY-AC-008:
+    source: docs/acceptance/scenarios.md#pay-ac-008
+    status: planned
+  PAY-AC-009:
+    source: docs/acceptance/scenarios.md#pay-ac-009
+    status: planned
+  PAY-AC-010:
+    source: docs/acceptance/scenarios.md#pay-ac-010
+    status: planned
+  PAY-AC-011:
+    source: docs/acceptance/scenarios.md#pay-ac-011
+    status: planned
+  PAY-AC-012:
+    source: docs/acceptance/scenarios.md#pay-ac-012
+    status: planned
+  PAY-AC-013:
+    source: docs/acceptance/scenarios.md#pay-ac-013
+    status: planned
+  PAY-AC-014:
+    source: docs/acceptance/scenarios.md#pay-ac-014
+    status: planned
+  PAY-AC-015:
+    source: docs/acceptance/scenarios.md#pay-ac-015
+    status: planned
+  PAY-AC-016:
+    source: docs/acceptance/scenarios.md#pay-ac-016
+    status: planned
+  PAY-AC-017:
+    source: docs/acceptance/scenarios.md#pay-ac-017
+    status: planned
+  PAY-AC-020:
+    source: docs/acceptance/scenarios.md#pay-ac-020
+    status: planned
+  PAY-AC-021:
+    source: docs/acceptance/scenarios.md#pay-ac-021
+    status: planned
+  PAY-AC-022:
+    source: docs/acceptance/scenarios.md#pay-ac-022
+    status: planned
+  PAY-AC-023:
+    source: docs/acceptance/scenarios.md#pay-ac-023
+    status: planned
+  PAY-AC-024:
+    source: docs/acceptance/scenarios.md#pay-ac-024
+    status: planned
+  PAY-AC-025:
+    source: docs/acceptance/scenarios.md#pay-ac-025
+    status: planned
+  PAY-AC-026:
+    source: docs/acceptance/scenarios.md#pay-ac-026
+    status: planned
+  PAY-AC-027:
+    source: docs/acceptance/scenarios.md#pay-ac-027
+    status: planned
+  PAY-AC-028:
+    source: docs/acceptance/scenarios.md#pay-ac-028
+    status: planned
+  PAY-AC-029:
+    source: docs/acceptance/scenarios.md#pay-ac-029
+    status: planned
+  PAY-AC-040:
+    source: docs/acceptance/scenarios.md#pay-ac-040
+    status: planned
+  PAY-AC-041:
+    source: docs/acceptance/scenarios.md#pay-ac-041
+    status: planned
+  PAY-AC-042:
+    source: docs/acceptance/scenarios.md#pay-ac-042
+    status: planned
+  PAY-AC-043:
+    source: docs/acceptance/scenarios.md#pay-ac-043
+    status: planned
+  PAY-AC-044:
+    source: docs/acceptance/scenarios.md#pay-ac-044
+    status: planned
+  PAY-AC-045:
+    source: docs/acceptance/scenarios.md#pay-ac-045
+    status: planned
+  PAY-AC-046:
+    source: docs/acceptance/scenarios.md#pay-ac-046
+    status: planned
+  PAY-AC-047:
+    source: docs/acceptance/scenarios.md#pay-ac-047
+    status: planned
+  PAY-AC-060:
+    source: docs/acceptance/scenarios.md#pay-ac-060
+    status: planned
+  PAY-AC-061:
+    source: docs/acceptance/scenarios.md#pay-ac-061
+    status: planned
+  PAY-AC-062:
+    source: docs/acceptance/scenarios.md#pay-ac-062
+    status: planned
+  PAY-AC-063:
+    source: docs/acceptance/scenarios.md#pay-ac-063
+    status: planned
+  PAY-AC-064:
+    source: docs/acceptance/scenarios.md#pay-ac-064
+    status: planned
+  PAY-AC-065:
+    source: docs/acceptance/scenarios.md#pay-ac-065
+    status: planned
+  PAY-AC-066:
+    source: docs/acceptance/scenarios.md#pay-ac-066
+    status: planned
+  PAY-AC-067:
+    source: docs/acceptance/scenarios.md#pay-ac-067
+    status: planned
+  PAY-AC-068:
+    source: docs/acceptance/scenarios.md#pay-ac-068
+    status: planned
+  PAY-AC-080:
+    source: docs/acceptance/scenarios.md#pay-ac-080
+    status: planned
+  PAY-AC-081:
+    source: docs/acceptance/scenarios.md#pay-ac-081
+    status: planned
+  PAY-AC-082:
+    source: docs/acceptance/scenarios.md#pay-ac-082
+    status: planned
+  PAY-AC-083:
+    source: docs/acceptance/scenarios.md#pay-ac-083
+    status: planned
+  PAY-AC-084:
+    source: docs/acceptance/scenarios.md#pay-ac-084
+    status: planned
+  PAY-AC-085:
+    source: docs/acceptance/scenarios.md#pay-ac-085
+    status: planned
+  PAY-AC-086:
+    source: docs/acceptance/scenarios.md#pay-ac-086
+    status: planned
+  PAY-AC-087:
+    source: docs/acceptance/scenarios.md#pay-ac-087
+    status: planned
+  PAY-AC-088:
+    source: docs/acceptance/scenarios.md#pay-ac-088
+    status: planned
+
