@@ -1,18 +1,22 @@
 # payment-product-template
 
-框架无关的支付产品方案模板。本仓库从支付业务需求文档集中解耦抽取，只描述**业务应当如何运作**（范围、术语、规则、可判定结果），不预设任何实现方式，可用作验证各类技术框架可行性的通用产品方案底稿。
+框架无关的支付参考项目学习版统一业务真源。本仓库只描述**业务应当如何运作**（范围、术语、规则、统一契约与可判定结果），不预设框架、数据库、传输协议或内部实现方式。后续参考后端应以同一份业务契约完成完整迭代，并用同一套黑盒场景验证业务观察结果。
 
 ## 仓库结构（三层文档模型）
 
 ```
 docs/
 ├── business/            # 层1：产品真源 —— 与任何框架无关的业务事实
-│   ├── overview.md      #    业务愿景、首期范围、参与者、上下文边界、待确认假设
+│   ├── overview.md      #    业务愿景、上下文边界与真源导航
+│   ├── reference-learning-profile.md
+│   │                    #    学习版范围、非目标、生产强化与 reference policy
+│   ├── reference-backend-contract.md
+│   │                    #    统一对象、命令、查询、流程和 API 语义
 │   ├── glossary.md      #    统一语言（业务术语表）
 │   ├── lifecycle.md     #    支付到结算生命周期（状态机与主路径）
 │   └── rules.md         #    业务规则与不变量（PAY-BR-*）
 ├── acceptance/          # 层1：业务断言
-│   └── scenarios.md     #    验收场景（PAY-AC-*，Given/When/Then）
+│   └── scenarios.md     #    Shared Backend Acceptance Scenarios（PAY-AC-*，Given/When/Then）
 ├── traceability.yaml    # 层2：追踪矩阵 —— BR↔AC 机器可读映射与状态
 └── templates/           # 层3：框架投影模板 —— 由验证方实例化
     ├── framework-projection.md
@@ -25,18 +29,18 @@ docs/
 | 层 | 谁维护 | 是否随框架变化 |
 |---|---|---|
 | 产品真源层 | 模板维护者 | 否（业务演进时才变更） |
-| 追踪层 | 模板维护者建映射；验证方更新状态 | 仅状态列 |
+| 追踪层 | 模板维护者维护映射；后续参考后端在审查证据后受控更新状态 | 仅状态列 |
 | 框架投影层 | 框架验证方 | 是（每个框架一份实例化副本） |
 
-## 如何用本模板验证一个框架
+## 如何用本模板验证后端实现
 
-1. **复制**：将 `docs/` 复制到验证仓库（或以本仓库为 submodule/模板引用），业务真源层内容保持不变；
-2. **实现**：按 `docs/business/` 的规则与 `docs/acceptance/` 的场景在目标框架上实现功能；
-3. **投影**：复制 [框架实现投影模板](docs/templates/framework-projection.md)，逐条填写该框架下各领域概念、流程入口与能力面的实现状态和未完成边界；
-4. **验收**：复制 [人工验收指南模板](docs/templates/acceptance-guide.md) 执行场景验收，复制 [测试证据目录模板](docs/templates/test-evidence-catalog.md) 记录"证明了什么 / 没有证明什么"；
-5. **追踪**：实现并取得可复核证据后，将 `docs/traceability.yaml` 中对应条目的状态从 `planned` 更新为 `verified`。
+1. **理解契约**：先阅读 [Reference Learning Profile](docs/business/reference-learning-profile.md) 和 [Reference Backend Contract](docs/business/reference-backend-contract.md)，确认学习版范围、非目标、policy 和统一语义；
+2. **实现**：按 `docs/business/` 的规则、生命周期和契约实现完整业务能力，不以现有实现或能力交集缩减范围；
+3. **投影**：复制 [框架实现投影模板](docs/templates/framework-projection.md)，逐条填写该后端中领域概念、流程入口、技术投影和未完成边界；
+4. **验收**：以 [Shared Backend Acceptance Scenarios](docs/acceptance/scenarios.md) 的相同 `PAY-AC-*`、fixture、reference policy 和逻辑时钟执行黑盒验收；复制 [人工验收指南模板](docs/templates/acceptance-guide.md) 与 [测试证据目录模板](docs/templates/test-evidence-catalog.md) 记录证据；
+5. **追踪**：本模板当前所有 `docs/traceability.yaml` 条目保持 `planned`。文档冻结或单个后端本地运行都不构成已实现声明；实现证据应在对应验证环境中审查后，才按受控流程更新状态。
 
-多个框架验证的结果可以在各自投影文档间横向对比，从而评估每个框架在同一套业务约束下的表达力、成本与缺口。
+多个后端实现的结果可以在各自投影文档间横向对比，从而评估不同技术方案在同一套业务约束下的表达力、成本与缺口。
 
 ## 编号约定
 
@@ -49,11 +53,13 @@ docs/
 
 ## 文档导航
 
-- [业务总览](docs/business/overview.md) —— 从这里开始
+- [Reference Learning Profile](docs/business/reference-learning-profile.md) —— 学习版范围与本地 policy
+- [Reference Backend Contract](docs/business/reference-backend-contract.md) —— 统一领域与 API 语义
+- [业务总览](docs/business/overview.md) —— 业务愿景和文档地图
 - [统一语言](docs/business/glossary.md)
 - [支付到结算生命周期](docs/business/lifecycle.md)
 - [业务规则与不变量](docs/business/rules.md)
-- [验收场景](docs/acceptance/scenarios.md)
+- [Shared Backend Acceptance Scenarios](docs/acceptance/scenarios.md)
 - [需求追踪矩阵](docs/traceability.yaml)
 - [框架投影 / 验收指南 / 证据目录模板](docs/templates/)
 
