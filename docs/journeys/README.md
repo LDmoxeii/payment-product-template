@@ -11,17 +11,18 @@
 | [05 · 同一个店主，两本订单簿](05-shared-collection.md) | 收款可以共用，谁来判断生意做完了？ |
 | [06 · 隔壁书店买了你的软件](06-bookshop.md) | 你开始替书店盯着每笔收款，书款就要经过你吗？ |
 | [07 · 两家店都报了 001](07-whose-payment.md) | 一笔真的成功付款，为什么仍然不能交书？ |
+| [08 · 给我也开一下？](08-channel-choice.md) | 软件支持、书店签约、这笔钱能收，是同一回事吗？ |
+| [09 · 换一家再试？](09-second-attempt.md) | 第一家没回音，第二家成功了，还要继续查吗？ |
 
-离线练习：[收款与发码](first-payment.html) · [充值没回音](top-up.html)。下载 HTML 后用浏览器打开即可，无需账号或服务。
+离线练习：[收款与发码](first-payment.html) · [充值没回音](top-up.html) · [换一家再试](channel-choice.html)。下载 HTML 后用浏览器打开即可，无需账号或服务。
 
 ## 后面可能发生什么？
 
 这是探索顺序，不是已经确定的产品版本或开发计划。
 
-1. **书店想多接一种付款方式。** 你的软件支持，书店就能用吗？[创建支付的前提](../acceptance/scenarios.md#pay-ac-001)
-2. **顾客只退一部分。** 上一笔退款还没结果，还能再退多少？[对照场景](../acceptance/scenarios.md#pay-ac-023)
-3. **渠道账单多了一笔。** 谁能认领这笔钱？[对照场景](../acceptance/scenarios.md#pay-ac-042)
-4. **商户实际该拿多少？** 哪些款可以结，哪些还需要核对？[对照场景](../acceptance/scenarios.md#pay-ac-060)
+1. **顾客只退一部分。** 上一笔退款还没结果，还能再退多少？[对照场景](../acceptance/scenarios.md#pay-ac-023)
+2. **渠道账单多了一笔。** 谁能认领这笔钱？[对照场景](../acceptance/scenarios.md#pay-ac-042)
+3. **商户实际该拿多少？** 哪些款可以结，哪些还需要核对？[对照场景](../acceptance/scenarios.md#pay-ac-060)
 
 ## 如何继续写
 
