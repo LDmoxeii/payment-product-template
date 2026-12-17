@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>准备结算 · 书店日结</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f4ec;color:#193c37;font:16px/1.65 system-ui,sans-serif}
+main{max-width:860px;margin:auto;padding:32px 16px}header,.row{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+h1{font-size:clamp(26px,5vw,40px);margin:16px 0 0}h2{font-size:18px;margin:0 0 10px}
+button{font:inherit;cursor:pointer;padding:8px 12px;border:1px solid #45746b;border-radius:9px;background:#fff;color:inherit}
+button:hover,.primary{background:#18574c;color:#fff}.actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+section{background:#fff;border:1px solid #dddcd2;border-radius:14px;padding:16px;margin:14px 0}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:9px 6px;border-bottom:1px solid #e2e5df}
+tr[data-included=true]{background:#e9f5ee}tr[data-included=false]{background:#fff4d9}
+#message{padding:12px;border-radius:9px;background:#ffedcd;color:#653d12}
+small,footer{color:#4c625d;font-size:14px}[hidden]{display:none}
+</style>
+<main>
+<header><b>书店日结　/　14–15</b><button id="reset">重来</button></header>
+<h1>先算清楚，再决定能不能打款</h1>
+<p>两笔收款已经匹配，一笔退款有疑问，还有一笔渠道单边记录。先准备结算，再模拟执行结果。</p>
+<section>
+<h2>本周期的候选事实</h2>
+<table><thead><tr><th>来源</th><th>金额</th><th>处理</th><th>理由</th></tr></thead><tbody>
+<tr data-id="p201" data-included="true"><td>P-201</td><td>+100</td><td class="decision">纳入</td><td>已匹配</td></tr>
+<tr data-id="p202" data-included="true"><td>P-202</td><td>+200</td><td class="decision">纳入</td><td>已匹配</td></tr>
+<tr data-id="r40" data-included="false"><td>R-40</td><td>-40</td><td class="decision">排除</td><td>状态差异未处置</td></tr>
+<tr data-id="p203" data-included="false"><td>P-203</td><td>+80</td><td class="decision">排除</td><td>没有平台成功事实</td></tr>
+</tbody></table>
+<p class="row"><b>候选净额（手续费 -6）</b><strong id="amount">¥ 294.00</strong></p>
+<p id="message" role="status">绿色项目可以进入候选结算；黄色项目仍保留在记录中。</p>
+<div class="actions"><button class="primary" id="prepare">准备结算</button><button id="confirm">确认并冻结</button><button id="execute">提交执行</button></div>
+</section>
+<section id="execution" hidden>
+<h2>执行结果</h2>
+<p>执行身份 E-294 已提交，但结果暂时未知。</p>
+<div class="actions"><button id="success">E-294 成功</button><button id="failure">E-294 明确失败</button><button id="repeat">换新身份重试</button></div>
+</section>
+<footer>离线模拟。排除不是删除；未知执行结果不能换新身份重复打款。这里不模拟真实资金移动。</footer>
+</main>
+<script>
+const el=id=>document.getElementById(id);let phase='draft',execution='none';
+function draw(message) {
+ el('message').textContent=message;
+ el('confirm').disabled=phase!=='ready';el('execute').disabled=phase!=='confirmed';
+ el('execution').hidden=phase!=='executing';
+}
+el('prepare').onclick=()=>{phase='ready';draw('已生成结算项：纳入 300 元、手续费 6 元、候选净额 294 元。排除项仍可查。')};
+el('confirm').onclick=()=>{if(phase==='ready'){phase='confirmed';draw('已确认并冻结范围、构成、金额和版本。后来的事实不能直接改写本单。')}};
+el('execute').onclick=()=>{if(phase==='confirmed'){phase='executing';execution='unknown';draw('已提交 E-294，结果未知。沿原身份查询，不要重复打款。')}};
+el('success').onclick=()=>{if(execution==='unknown'){phase='settled';draw('E-294 成功。形成一次结算成功事实，不能重复结算。')}};
+el('failure').onclick=()=>{if(execution==='unknown'){phase='failed';draw('E-294 明确失败。只有现在，按明确规则和显式命令才可能重新执行。')}};
+el('repeat').onclick=()=>draw('已阻止：结果未知时不能换新身份重复打款。先查 E-294 或进入人工核对。');
+el('reset').onclick=()=>{phase='draft';execution='none';draw('绿色项目可以进入候选结算；黄色项目仍保留在记录中。')};
+draw('绿色项目可以进入候选结算；黄色项目仍保留在记录中。');
+</script>
+</html>

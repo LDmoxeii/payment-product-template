@@ -17,14 +17,16 @@
 | [11 · 两个柜台都看见了 60 元](11-two-counters.md) | 两张 40 元退款单，为什么只能受理一张？ |
 | [12 · 渠道账单多了一笔](12-channel-bill.md) | 两边都说自己有道理，先把哪一笔钱查清？ |
 | [13 · 这张账单能重跑吗](13-reconciliation-run.md) | 重新核对会不会把原来的事实改掉？ |
+| [14 · 先把能结的算出来](14-prepare-settlement.md) | 有一笔钱有疑问，其他的钱能不能先算？ |
+| [15 · 今天能打款吗](15-settlement-execution.md) | 金额算出来了，什么时候才真的能发出去？ |
 
-离线练习：[收款与发码](first-payment.html) · [充值没回音](top-up.html) · [换一家再试](channel-choice.html) · [还能退多少？](refund.html) · [对一份日账单](reconciliation.html)。下载 HTML 后用浏览器打开即可，无需账号或服务。
+离线练习：[收款与发码](first-payment.html) · [充值没回音](top-up.html) · [换一家再试](channel-choice.html) · [还能退多少？](refund.html) · [对一份日账单](reconciliation.html) · [准备结算](settlement.html)。下载 HTML 后用浏览器打开即可，无需账号或服务。
 
 ## 后面可能发生什么？
 
 这是探索顺序，不是已经确定的产品版本或开发计划。
 
-1. **商户实际该拿多少。** 哪些款可以结，哪些还需要核对？[对照场景](../acceptance/scenarios.md#pay-ac-060)
+1. **结算结果没回音。** 钱已经提交，能不能换一个身份再打一次？[对照场景](../acceptance/scenarios.md#pay-ac-064)
 
 ## 如何继续写
 
