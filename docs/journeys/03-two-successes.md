@@ -34,4 +34,4 @@
 
 核对依据：[独立留痕](../business/rules.md#pay-br-021) · [最多成功一次](../business/rules.md#pay-br-022) · [两个尝试同时成功](../acceptance/scenarios.md#pay-ac-010) · [渠道收件与冲突](../acceptance/scenarios.md#pay-ac-100) · [在途风险与重试条件](../business/reference-backend-contract.md#61-创建与-attempt)
 
-[回到故事索引](README.md)
+下一笔订单不卖授权码了。顾客充值 100 元，钱已经付成，余额却没变。[继续第 04 章](04-paid-not-credited.md)

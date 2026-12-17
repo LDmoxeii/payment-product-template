@@ -6,7 +6,9 @@
 
 凌晨两点，顾客买了一份 100 元的软件授权。店主睡着了。渠道说「已受理」，店铺现在能发码吗？
 
-**[从第一笔生意开始](docs/journeys/01-first-sale.md)** · [离线练习：两边各自知道什么？](docs/journeys/first-payment.html)（下载后用浏览器打开） · [故事索引](docs/journeys/README.md)
+**[从第一笔生意开始](docs/journeys/01-first-sale.md)** · [故事索引](docs/journeys/README.md)
+
+两次店主练习（下载 HTML 后用浏览器打开）：[什么时候能发码？](docs/journeys/first-payment.html) · [充值没回音，能再加一次吗？](docs/journeys/top-up.html)
 
 故事从商户遇到的问题出发，每次只增加一个困难。它们是当前契约的阅读入口，不是另一套规则或已发布版本。要核验完整实现，直接看下方的契约和验收场景。
 
