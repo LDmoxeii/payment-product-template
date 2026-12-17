@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>还能退多少？ · 书店售后</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#193c37;background:#f6f4ec;font:16px/1.65 system-ui,sans-serif}
+main{max-width:830px;margin:auto;padding:32px 16px}
+header,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+h1{font-size:clamp(26px,5vw,38px);margin:14px 0 0}
+h2{font-size:18px;margin:0}
+p{margin:8px 0}
+button{font:inherit;cursor:pointer;padding:8px 12px;background:white;color:inherit;border:1px solid #45746b;border-radius:9px}
+button:hover,.primary{background:#18574c;color:white}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+section{margin:14px 0;padding:16px;border-radius:14px;background:white;border:1px solid #dddcd2}
+.strip{display:flex;overflow:hidden;border-radius:6px;height:18px;margin:10px 0}
+.strip span{width:0}
+.numbers{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;font-size:14px}
+.numbers strong{display:block;font-size:26px}
+.numbers div:before{content:"";background:var(--c);width:9px;height:9px;display:inline-block;border-radius:50%;margin-right:4px}
+.paid{--c:#405799}.held{--c:#dc881e}.free{--c:#168369}
+.strip span{background:var(--c)}
+#note{padding:12px;background:#ffedcd;color:#653d12;border-radius:10px}
+small,footer{color:#4c625d;font-size:14px}
+</style>
+<main>
+<header><b>书店售后　/　10</b><button id="reset">回到上午</button></header>
+<h1>第一笔没回音，还能退多少？</h1>
+<p>两本书一起付了 100 元。上午申请退 40 元，下午又退回一本 60 元的书。试试让第二笔先办完。</p>
+<section aria-live="polite">
+  <div class="row"><b>原支付 P-303</b><b>¥ 100.00</b></div>
+  <div class="strip" aria-hidden="true"><span class="paid"></span><span class="held"></span><span class="free"></span></div>
+  <div class="numbers">
+    <div class="paid">已退成功<strong id="paid"></strong></div>
+    <div class="held">仍占用<strong id="held"></strong></div>
+    <div class="free">还能申请<strong id="free"></strong></div>
+  </div>
+</section>
+<p role="status" id="note"></p>
+<section>
+  <div class="row"><h2>第二本 · 60 元</h2><b id="second"></b></div>
+  <div class="actions">
+    <button class="primary" id="request">申请退 60 元</button>
+    <button id="finish">模拟 R-60 成功</button>
+  </div>
+</section>
+<section>
+  <div class="row"><h2>第一本 · 40 元</h2><b id="first"></b></div>
+  <div class="actions">
+    <button id="repeat">原样重交 R-40</button>
+    <button id="wait">等到核对期限</button>
+  </div>
+  <div id="outcomes">
+    <hr>
+    <small>模拟渠道和核对结果，非店员操作。选择不同结局可点「回到上午」重新推演。</small>
+    <div class="actions">
+      <button id="retry">本次尝试失败，原单继续办</button>
+      <button id="success">R-40 最终成功</button>
+      <button id="fail">R-40 整笔确认失败</button>
+    </div>
+  </div>
+</section>
+<footer>离线模拟 · 两笔退货都已获书店同意，符合退款期限。占用仅表示留出的可退额度，不代表读者收到款项。</footer>
+</main>
+<script>
+const el = id => document.getElementById(id);
+const labels = {unknown:'结果未知',review:'待核对',retry:'继续办理',done:'成功',failed:'失败',held:'处理中'};
+let first, second;
+function show(note) {
+  const paid = (first === 'done' ? 40 : 0) + (second === 'done' ? 60 : 0);
+  const held = (['done','failed'].includes(first) ? 0 : 40) + (second === 'held' ? 60 : 0);
+  for (const [key,amount] of Object.entries({paid,held,free:100-paid-held})) {
+    el(key).textContent = amount + ' 元';
+    document.querySelector('.strip .' + key).style.width = amount + '%';
+  }
+  el('first').textContent = 'R-40 · ' + labels[first];
+  el('second').textContent = second ? 'R-60 · ' + labels[second] : '未申请';
+  el('request').hidden = !!second;
+  el('finish').hidden = second !== 'held';
+  el('wait').hidden = first !== 'unknown';
+  el('retry').hidden = first === 'retry';
+  el('outcomes').hidden = first === 'done' || first === 'failed';
+  el('note').textContent = note;
+}
+function start() {
+  first = 'unknown';
+  second = null;
+  show('R-40 已受理。读者还没收到确认，但这 40 元不能再许给别的退款单。');
+}
+el('request').onclick = () => {
+  second = 'held';
+  show('R-60 已受理，留出 60 元。受理不代表已经退到读者手里。');
+};
+el('finish').onclick = () => {
+  second = 'done';
+  show('R-60 成功。60 元从占用移到已退，能申请的金额没有变化。');
+};
+el('repeat').onclick = () => show('返回原来的 R-40，状态：' + labels[first] + '。没有新单，额度不变。');
+el('wait').onclick = () => {
+  first = 'review';
+  show('到期需要核对，没有证据表明退款失败。40 元继续占用。');
+};
+el('retry').onclick = () => {
+  first = 'retry';
+  show('这次尝试已确认失败，允许原单继续办理。原来的 40 元不释放，也不再多占。');
+};
+el('success').onclick = () => {
+  first = 'done';
+  show('R-40 成功。40 元从占用移到已退，能申请的金额没有变化。');
+};
+el('fail').onclick = () => {
+  first = 'failed';
+  show('R-40 已结束，释放 40 元。书店仍欠读者这笔退款，不能把额度恢复当作售后完成。');
+};
+el('reset').onclick = start;
+start();
+</script>
+</html>
