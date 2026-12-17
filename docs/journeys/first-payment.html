@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>凌晨两点的订单 · 小店手记</title>
+<style>
+* { box-sizing:border-box }
+body { margin:auto; max-width:1020px; padding:4vh 5%; background:#f7f4eb; color:#183d37; font:16px/1.7 system-ui,"Microsoft YaHei",sans-serif }
+header,footer,.row { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px }
+h1 { font-size:clamp(28px,4vw,42px); line-height:1.3; margin:28px 0 8px }
+h2 { font-size:20px; margin:0 0 8px }
+p { margin:6px 0 18px }
+small,footer { font-size:14px; color:#566c65 }
+main { display:grid; grid-template-columns:1.15fr 1fr; gap:16px; margin:24px 0 }
+section,aside { background:white; padding:clamp(16px,3vw,30px); border-radius:18px }
+aside { background:#12463f; color:#fff }
+aside small { color:#c9e5de }
+strong { font-size:34px; display:block; color:#b8efcc; line-height:1.4 }
+article { border-top:1px dashed #97b5ac; margin-top:16px; padding-top:12px }
+button { font:inherit; font-weight:600; padding:9px 14px; border-radius:10px; color:inherit; background:transparent; border:1px solid #8fa9a1; cursor:pointer }
+button:focus-visible { outline:3px solid #da8417; outline-offset:3px }
+button:hover { background:#ebf2ee }
+.primary { background:#176550; color:white; border-color:#176550 }
+.primary:hover { background:#10483a }
+#actions { display:flex; flex-wrap:wrap; gap:10px }
+#message { margin:16px 0; padding:12px 14px; border-left:4px solid #dfa643; background:#fff6dd }
+ol { padding-left:24px; font-size:15px; margin-bottom:0 }
+li { padding:3px 0 }
+a { color:#106450 }
+@media(max-width:740px) { main { grid-template-columns:1fr } body { padding:16px } }
+</style>
+</head>
+<body>
+<header><b>小店手记　/　01 + 02</b><button id="reset">重来一次</button></header>
+<h1>凌晨两点，能发授权码了吗？</h1>
+<p>你经营一家软件小店。订单 O-001，应收 100 元。试着让顾客在你睡着时也能拿到软件。</p>
+<main>
+  <section>
+    <h2 id="question"></h2>
+    <div id="actions"></div>
+    <p id="message" role="status"></p>
+    <small>本次经过 · 最新在上</small>
+    <ol id="trail"></ol>
+  </section>
+  <aside aria-label="对照两边的记录">
+    <small>收款方 · 已确认的支付收入</small>
+    <strong id="income"></strong>
+    <div id="payment"></div>
+    <article>
+      <small>小店 · 订单 O-001</small>
+      <h2 id="shop"></h2>
+      <div id="delivery"></div>
+    </article>
+    <article>
+      <small>同一笔钱，两段消息</small>
+      <div class="row">渠道成功通知收到几次？<b id="received"></b></div>
+      <div class="row">给店铺的通知<b id="notice"></b></div>
+    </article>
+  </aside>
+</main>
+<footer>
+  <span>本地模拟 · 不涉及真实收款或发码</span>
+  <a href="02-missing-notice.md">为什么消息可以补送？</a>
+</footer>
+<script>
+const el = id => document.getElementById(id);
+let s;
+function reset() {
+  s = {accepted:false, paid:false, known:false, delivered:false, received:0, sent:false, mismatch:false};
+  el('trail').replaceChildren();
+  record('商店已取得支付号', '支付号用来查这笔钱。顾客此时可能还没开始付款。');
+}
+function record(title, message) {
+  const li = document.createElement('li');
+  li.textContent = title;
+  el('trail').prepend(li);
+  el('message').textContent = message;
+  render();
+}
+function button(id, label, action, primary=false) {
+  const b = document.createElement('button');
+  b.id = id;
+  b.textContent = label;
+  b.onclick = action;
+  if (primary) b.className = 'primary';
+  el('actions').append(b);
+}
+function confirmPayment(online) {
+  s.paid = true;
+  s.received = 1;
+  s.sent = s.known = online;
+  record(online ? '支付成功，店铺收到通知' : '支付成功，店铺断网，首次通知失败',
+    online ? '来源、付款身份、币种和金额都吻合。现在店铺有依据发码了。'
+           : '收款方核实了这笔付款，店铺还不知道。网络恢复了，你想先查原单还是等通知补送？');
+}
+function render() {
+  el('income').textContent = s.paid ? '¥ 100.00' : '¥ 0.00';
+  el('payment').textContent = s.paid ? '支付成功，不代表已结算到银行卡' : s.accepted ? '渠道已受理，等待结果' : '待支付';
+  el('shop').textContent = s.known ? '店铺已确认付款' : '店铺尚未确认付款';
+  el('delivery').textContent = s.delivered ? '已发 1 份授权码' : '尚未发码';
+  el('received').textContent = s.received + ' 次';
+  el('notice').textContent = s.sent ? '已送达' : s.paid ? '待补送' : '尚未产生';
+  el('question').textContent = s.delivered ? '消息再来一次，会多收钱吗？' :
+    s.known ? '店铺可以交付了吗？' : s.paid ? '店铺还在等，怎么办？' : '你想先做什么？';
+  el('actions').replaceChildren();
+  if (!s.accepted) {
+    button('accept', '渠道受理付款', () => {
+      s.accepted = true;
+      record('渠道已受理', '渠道接到请求，尚未确认钱已付成。你可以试着发码，看看缺少什么。');
+    }, true);
+  } else if (!s.paid) {
+    if (!s.mismatch) button('mismatch', '收到 80 元的成功消息', () => {
+      s.mismatch = true;
+      record('保留异常消息：金额不符', '订单要收 100 元。这条消息不能证明已付清，不增加确认收入，也不据此发码。');
+    });
+    button('online', '核实成功 · 店铺在线', () => confirmPayment(true), true);
+    button('offline', '核实成功 · 店铺断网', () => confirmPayment(false));
+  } else {
+    if (!s.sent) button('resend', '补送原通知', () => {
+      s.sent = s.known = true;
+      record('原通知重试送达', '补送的只是同一笔收款的消息，不再扣款，也不多发授权。');
+    });
+    button('duplicate', '渠道再次发来同一条成功通知', () => {
+      s.received++;
+      record('再次收到同一条成功通知', '接收次数增加了。原付款没有变成两笔，也不因此新建一份商户通知。');
+    });
+  }
+  button('query', '小店查原单', () => {
+    s.known = s.paid;
+    record('小店查询原支付号', s.known ? '查到了可信的成功结果。无需再向顾客收款。' : '还没查到成功结果，不能据此断定已经失败。');
+  });
+  button('deliver', s.delivered ? '再试一次发码' : '尝试发码', () => {
+    if (!s.known) return record('小店暂不发码', '即使顾客说付了，店铺也要先取得可信的成功结果。');
+    if (s.delivered) return record('小店查到已经发码', '小店按订单避免重复交付。这是店铺的责任，不是支付系统替它做到的。');
+    s.delivered = true;
+    record('小店发出一份授权码', '收款、获知结果和交付可以发生在三个时刻。试试重复通知，再看看两边的记录。');
+  }, s.known && !s.delivered);
+}
+el('reset').onclick = reset;
+reset();
+</script>
+</body>
+</html>
