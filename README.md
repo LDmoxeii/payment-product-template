@@ -1,85 +1,26 @@
 # payment-product-template
 
-框架无关的支付参考项目学习版统一业务真源。本仓库只描述**业务应当如何运作**（范围、术语、规则、统一契约与可判定结果），不预设框架、数据库、传输协议或内部实现方式。后续参考后端应以同一份业务契约完成完整迭代，并用同一套黑盒场景验证业务观察结果。
+这是一份技术无关的支付产品需求模板。从商户遇到的具体问题开始，逐版写清楚**谁要做什么决定、依据是什么、怎样判断结果正确**。不同团队可以用不同的方式实现同一份需求。
 
-## 初次来这里？先经营一家小店
+## 当前需求：[第一笔收款](docs/iterations/01-first-sale.md)
 
-凌晨两点，顾客买了一份 100 元的软件授权。店主睡着了。渠道说「已受理」，店铺现在能发码吗？
+一份软件卖 100 元。顾客说已经付了，店主只看到了「已受理」。现在能发授权码吗？如果随后收到一条金额为 80 元的成功消息呢？
 
-**[从第一笔生意开始](docs/journeys/01-first-sale.md)** · [故事索引](docs/journeys/README.md)
+先用这一笔订单走完收款、查询和交付判断。想自己试一次，可以打开[收款练习](docs/journeys/first-payment.html)。下一版做什么，等实际走过流程再决定。
 
-店主练习（下载 HTML 后用浏览器打开）：[什么时候能发码？](docs/journeys/first-payment.html) · [充值没回音，能再加一次吗？](docs/journeys/top-up.html) · [换一家再试？](docs/journeys/channel-choice.html) · [还能退多少？](docs/journeys/refund.html) · [对一份日账单](docs/journeys/reconciliation.html) · [准备结算](docs/journeys/settlement.html)
+## 按需要查阅
 
-故事从商户遇到的问题出发，每次只增加一个困难。它们是当前契约的阅读入口，不是另一套规则或已发布版本。要核验完整实现，直接看下方的契约和验收场景。
+| 我想知道 | 去哪里看 |
+|---|---|
+| 这次要交付什么，怎样验收？ | [需求迭代](docs/iterations/README.md)只列已选定的问题。 |
+| 支付业务为什么会变复杂？ | [商户故事与练习](docs/journeys/README.md)提供例子，故事顺序不代表版本计划。 |
+| 哪些约束在不同实现中都成立？ | [业务总览](docs/business/overview.md)说明责任边界；[术语](docs/business/glossary.md)、[生命周期](docs/business/lifecycle.md)和[规则](docs/business/rules.md)给出判断依据。 |
+| 怎么核对业务结果？ | [验收场景](docs/acceptance/scenarios.md)列出前提、动作和结果；[追踪矩阵](docs/traceability.yaml)关联规则与场景。 |
 
-## 仓库结构（业务真源与垂直交付切片）
+## 验收完整参考实现时
 
-```
-docs/
-├── journeys/            # 商户故事与交互练习，引用现有业务真源
-├── business/            # 层1：产品真源 —— 与任何框架无关的业务事实
-│   ├── overview.md      #    业务愿景、上下文边界与真源导航
-│   ├── reference-learning-profile.md
-│   │                    #    学习版范围、非目标、生产强化与 reference policy
-│   ├── reference-backend-contract.md
-│   │                    #    统一对象、命令、查询、流程和 API 语义
-│   ├── glossary.md      #    统一语言（业务术语表）
-│   ├── lifecycle.md     #    支付到结算生命周期（状态机与主路径）
-│   └── rules.md         #    业务规则与不变量（PAY-BR-*）
-├── acceptance/          # 层1：业务断言
-│   └── scenarios.md     #    Shared Backend Acceptance Scenarios（PAY-AC-*，Given/When/Then）
-├── iterations/          # 层2：垂直交付切片 —— 需求、Wow 后端、产品 UI 与复盘
-│   ├── README.md        #    迭代顺序和每一版的交付边界
-│   └── 01-first-sale.md #    第一版：完成一笔收款并决定是否交付
-├── traceability.yaml    # 层2：追踪矩阵 —— BR↔AC 机器可读映射与状态
-└── templates/           # 层3：框架投影模板 —— 由验证方实例化
-    ├── framework-projection.md
-    ├── acceptance-guide.md
-    └── test-evidence-catalog.md
-```
+[学习版范围](docs/business/reference-learning-profile.md)和[后端契约](docs/business/reference-backend-contract.md)定义从支付到结算的完整参考标准，便于不同实现用相同输入对照结果。**完整验收范围不是当前迭代的任务单。**
 
-各层职责：
+实现方可将[投影、验收与证据模板](docs/templates/)复制到自己的仓库，记录技术选择、界面、验证证据和复盘。若发现业务规则需要改变，按[贡献指南](CONTRIBUTING.md)更新业务真源，不能只改某一版的说明。
 
-| 层 | 谁维护 | 是否随框架变化 |
-|---|---|---|
-| 产品真源层 | 模板维护者 | 否（业务演进时才变更） |
-| 交付迭代层 | 当前产品/实现协作者 | 是（每版需求和实现推进时变更） |
-| 追踪层 | 模板维护者维护映射；后续参考后端在审查证据后受控更新状态 | 仅状态列 |
-| 框架投影层 | 框架验证方 | 是（每个框架一份实例化副本） |
-
-## 如何用本模板验证后端实现
-
-1. **选择迭代**：先阅读 [交付迭代目录](docs/iterations/README.md)，明确这一版要解决的一个真实问题，不直接从完整契约倒推全部页面；
-2. **理解依据**：阅读该迭代引用的业务故事、业务规则和对应 PAY-AC，确认这版需求的边界；
-3. **实现垂直切片**：先用 Wow 完成这一版所需的后端能力，再完成面向该业务角色的产品 UI；不要把 Reference Workbench 当成产品 UI；
-4. **验证与复盘**：用对应的黑盒场景和真实 UI 流程验证，记录本版新增事实、实现摩擦、已知限制和下一版问题；
-5. **完整闭环**：最终完整契约仍以 business 和 acceptance 为准；迭代文档是派生交付视图，不得另建平行规则或覆盖真源。
-
-多个后端实现的结果可以在各自投影文档间横向对比，从而评估不同技术方案在同一套业务约束下的表达力、成本与缺口。
-
-## 编号约定
-
-- `PAY-BR-*`：业务规则（Business Rule），见 [rules.md](docs/business/rules.md)；
-- `PAY-AC-*`：验收场景（Acceptance Case），见 [scenarios.md](docs/acceptance/scenarios.md)；
-- `PAY-CP-*`：框架实现投影条目（Capability Projection），由验证方在投影文档中定义；
-- `PAY-EV-*`：测试证据条目（Evidence），由验证方在证据目录中定义。
-
-编号一经发布不复用；规则失效时保留编号并标注替代关系。编号到状态的权威映射见 [traceability.yaml](docs/traceability.yaml)。
-
-## 文档导航
-
-- [Reference Learning Profile](docs/business/reference-learning-profile.md) —— 学习版范围与本地 policy
-- [Reference Backend Contract](docs/business/reference-backend-contract.md) —— 统一领域与 API 语义
-- [业务总览](docs/business/overview.md) —— 业务愿景和文档地图
-- [交付迭代目录](docs/iterations/README.md) —— 从第一版需求到完整产品的垂直切片
-- [业务故事目录](docs/journeys/README.md) —— 从经营者视角理解业务如何逐步复杂化
-- [统一语言](docs/business/glossary.md)
-- [支付到结算生命周期](docs/business/lifecycle.md)
-- [业务规则与不变量](docs/business/rules.md)
-- [Shared Backend Acceptance Scenarios](docs/acceptance/scenarios.md)
-- [需求追踪矩阵](docs/traceability.yaml)
-- [框架投影 / 验收指南 / 证据目录模板](docs/templates/)
-
-## 参与贡献
-
-变更流程、提交信息格式与分支策略见 [CONTRIBUTING.md](CONTRIBUTING.md)；版本记录见 [CHANGELOG.md](CHANGELOG.md)。本仓库以 [MIT](LICENSE) 协议开源。
+[更新日志](CHANGELOG.md) · [MIT 许可证](LICENSE)
