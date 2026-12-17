@@ -15,15 +15,16 @@
 | [09 · 换一家再试？](09-second-attempt.md) | 第一家没回音，第二家成功了，还要继续查吗？ |
 | [10 · 一本一本退](10-partial-refund.md) | 40 元没回音，另一本的 60 元能退吗？ |
 | [11 · 两个柜台都看见了 60 元](11-two-counters.md) | 两张 40 元退款单，为什么只能受理一张？ |
+| [12 · 渠道账单多了一笔](12-channel-bill.md) | 两边都说自己有道理，先把哪一笔钱查清？ |
+| [13 · 这张账单能重跑吗](13-reconciliation-run.md) | 重新核对会不会把原来的事实改掉？ |
 
-离线练习：[收款与发码](first-payment.html) · [充值没回音](top-up.html) · [换一家再试](channel-choice.html) · [还能退多少？](refund.html)。下载 HTML 后用浏览器打开即可，无需账号或服务。
+离线练习：[收款与发码](first-payment.html) · [充值没回音](top-up.html) · [换一家再试](channel-choice.html) · [还能退多少？](refund.html) · [对一份日账单](reconciliation.html)。下载 HTML 后用浏览器打开即可，无需账号或服务。
 
 ## 后面可能发生什么？
 
 这是探索顺序，不是已经确定的产品版本或开发计划。
 
-1. **渠道账单多了一笔。** 谁能认领这笔钱？[对照场景](../acceptance/scenarios.md#pay-ac-042)
-2. **商户实际该拿多少？** 哪些款可以结，哪些还需要核对？[对照场景](../acceptance/scenarios.md#pay-ac-060)
+1. **商户实际该拿多少。** 哪些款可以结，哪些还需要核对？[对照场景](../acceptance/scenarios.md#pay-ac-060)
 
 ## 如何继续写
 

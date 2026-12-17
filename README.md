@@ -8,7 +8,7 @@
 
 **[从第一笔生意开始](docs/journeys/01-first-sale.md)** · [故事索引](docs/journeys/README.md)
 
-店主练习（下载 HTML 后用浏览器打开）：[什么时候能发码？](docs/journeys/first-payment.html) · [充值没回音，能再加一次吗？](docs/journeys/top-up.html) · [换一家再试？](docs/journeys/channel-choice.html) · [还能退多少？](docs/journeys/refund.html)
+店主练习（下载 HTML 后用浏览器打开）：[什么时候能发码？](docs/journeys/first-payment.html) · [充值没回音，能再加一次吗？](docs/journeys/top-up.html) · [换一家再试？](docs/journeys/channel-choice.html) · [还能退多少？](docs/journeys/refund.html) · [对一份日账单](docs/journeys/reconciliation.html)
 
 故事从商户遇到的问题出发，每次只增加一个困难。它们是当前契约的阅读入口，不是另一套规则或已发布版本。要核验完整实现，直接看下方的契约和验收场景。
 
