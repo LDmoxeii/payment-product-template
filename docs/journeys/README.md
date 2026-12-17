@@ -22,6 +22,8 @@
 
 离线练习：[收款与发码](first-payment.html) · [充值没回音](top-up.html) · [换一家再试](channel-choice.html) · [还能退多少？](refund.html) · [对一份日账单](reconciliation.html) · [准备结算](settlement.html)。下载 HTML 后用浏览器打开即可，无需账号或服务。
 
+[业务理解收束：从一笔钱到一次结算](business-understanding.md)
+
 ## 后面可能发生什么？
 
 这是探索顺序，不是已经确定的产品版本或开发计划。
