@@ -33,4 +33,4 @@
 
 核对依据：[创建请求去重](../business/rules.md#pay-br-002) · [同商户订单号约束](../business/rules.md#pay-br-003) · [不同商户的业务范围](../acceptance/scenarios.md#pay-ac-080)
 
-[回到故事索引](README.md)
+[下一章：隔壁书店买了你的软件](06-bookshop.md)
