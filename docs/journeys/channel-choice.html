@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>换一家再试？ · 书店收银台</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f4ec;color:#193c37;font:16px/1.7 system-ui,sans-serif}
+main{max-width:880px;margin:auto;padding:4vw 18px}
+header,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+h1{font-size:clamp(26px,5vw,42px);margin:18px 0 0}
+h2{font-size:18px;margin:0 0 10px}
+p{margin:8px 0 16px}
+button{font:inherit;border:1px solid #45746b;border-radius:9px;padding:8px 13px;background:white;color:inherit;cursor:pointer}
+button:hover,button[aria-pressed=true]{background:#18574c;color:white}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+section{background:white;border:1px solid #dddcd2;border-radius:15px;padding:18px;margin:16px 0}
+.row{padding:10px 0;border-bottom:1px dashed #c8d3cf}
+#summary{font-weight:bold;margin:14px 0 0}
+#message{background:#ffedcd;color:#653d12;padding:14px;border-radius:10px}
+footer,small{font-size:14px;color:#48615d}
+[hidden]{display:none}
+</style>
+<main>
+<header><b>书店收银台　/　09</b><button id="reset">重来</button></header>
+<h1>甲没办成，还是没回音？</h1>
+<p>读者赶着上车。甲、乙都能处理这笔钱包付款，已先交给甲。切换甲的回复，试试同一个决定会有什么不同。</p>
+<div class="choices">
+  <button id="failed">甲明确失败</button>
+  <button id="unknown">甲没有回音</button>
+</div>
+<section aria-live="polite">
+  <h2>支付 P-303 · 两本书 · ¥ 100.00</h2>
+  <div class="row">甲 · A-1<strong id="a"></strong></div>
+  <div class="row">乙<strong id="b"></strong></div>
+  <p id="summary"></p>
+  <small id="settle"></small>
+</section>
+<div class="choices">
+  <button id="query">查甲的原记录</button>
+  <button id="retry">换乙收款</button>
+</div>
+<p id="message" role="status"></p>
+<section id="risk" hidden>
+  <h2>如果仍要换乙，谁来追查甲？</h2>
+  <p>假设原渠道出现持续故障，书店决定维持营业，接受重复付款风险并安排专人追查。参考产品会阻断相关自动结算。这是模拟例外，不是默认建议。</p>
+  <button id="accept">按上述原因另试乙</button>
+</section>
+<section id="outcome" hidden>
+  <h2>推演：甲稍后给出最终结果</h2>
+  <p>这是两种可能的经过，店员无法替渠道选择。</p>
+  <div class="choices">
+    <button id="yes">甲最终成功</button>
+    <button id="no">甲最终失败</button>
+  </div>
+</section>
+<footer>离线练习 · 假设支付未到期，明确失败后允许重试。为突出甲的影响，乙一旦发起就立即确认成功。这里只观察重复付款风险，不判断其他结算条件。</footer>
+</main>
+<script>
+const byId = id => document.getElementById(id);
+let initial, a, b, considering;
+function draw(message) {
+  const conflict = a === 'success' && b;
+  byId('a').textContent = {failed:'明确失败',unknown:'结果未知',success:'确认成功'}[a];
+  byId('b').textContent = b ? 'B-1 · 确认成功' : '尚未发起';
+  byId('summary').textContent = conflict ? '两条成功记录 · 平台只认一次成功' :
+    a === 'success' || b ? '支付已成功 · 不再发起新尝试' :
+    a === 'unknown' ? '付款结果待确认' : '尚未付成 · 可重试';
+  byId('settle').textContent = conflict ? '阻断相关自动结算，转人工核对' :
+    b && a === 'unknown' ? '甲仍未决，阻断相关自动结算' :
+    a === 'unknown' ? '仍需追查甲' : '没有未决尝试';
+  byId('risk').hidden = !considering;
+  byId('outcome').hidden = a !== 'unknown';
+  byId('message').textContent = message;
+}
+function start(choice) {
+  initial = a = choice;
+  b = considering = false;
+  for (const id of ['failed','unknown']) byId(id).setAttribute('aria-pressed',String(id === choice));
+  draw('读者问：“我能再付一次吗？”');
+}
+function submitB() {
+  b = true;
+  considering = false;
+  draw(a === 'unknown' ? '乙成功了。现在甲如果也成功，会发生什么？' : '甲已明确失败，乙成功。两次尝试，只有一笔成功。');
+}
+function resolveA(result) {
+  a = result;
+  considering = false;
+  if (result === 'failed') draw(b ? '甲确认失败。乙的成功保留，不再有两笔都成功的风险。' : '现在才知道甲失败了。可以再试乙。');
+  else draw(b ? '甲和乙都报了成功。保留两份证据，不能当成重复通知删掉一条，也不再交一套书。' : '原来甲已经成功。先查原单，避免了第二次付款。');
+}
+byId('retry').onclick = () => {
+  if (b || a === 'success') return draw('已经成功，不能再发起付款。');
+  if (a === 'failed') return submitB();
+  considering = true;
+  draw('甲可能已经收到钱。尚未发起乙，先看清另试的代价。');
+};
+byId('query').onclick = () => {
+  considering = false;
+  draw('查的是 A-1，结果仍为「' + byId('a').textContent + '」。查询不会增加付款次数。');
+};
+byId('accept').onclick = submitB;
+byId('yes').onclick = () => resolveA('success');
+byId('no').onclick = () => resolveA('failed');
+byId('reset').onclick = () => start(initial);
+for (const id of ['failed','unknown']) byId(id).onclick = () => start(id);
+start('unknown');
+</script>
+</html>

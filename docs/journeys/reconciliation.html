@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>对一份日账单 · 书店日结</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f4ec;color:#193c37;font:16px/1.65 system-ui,sans-serif}
+main{max-width:900px;margin:auto;padding:32px 16px}header,.row{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+h1{font-size:clamp(26px,5vw,40px);margin:16px 0 0}h2{font-size:18px;margin:0 0 10px}
+button{font:inherit;cursor:pointer;padding:8px 12px;border:1px solid #45746b;border-radius:9px;background:white;color:inherit}
+button:hover,.primary{background:#18574c;color:white}.actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+section{background:#fff;border:1px solid #dddcd2;border-radius:14px;padding:16px;margin:14px 0}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:9px 6px;border-bottom:1px solid #e2e5df}
+tr[data-state="match"]{background:#e9f5ee}tr[data-state="open"]{background:#fff4d9}tr[data-state="resolved"]{background:#e9f5ee}
+#message{padding:12px;border-radius:9px;background:#ffedcd;color:#653d12}
+small,footer{color:#4c625d;font-size:14px}[hidden]{display:none}
+</style>
+<main>
+<header><b>书店日结　/　12–13</b><button id="reset">重来</button></header>
+<h1>哪一笔钱还说不清？</h1>
+<p>选择账单版本，逐项查看平台记录和渠道证据。绿色只表示目前能匹配，不代表已经完成结算。</p>
+<section>
+<div class="actions">
+  <button class="primary" id="rev1">账单 revision 1</button>
+  <button id="rev2">账单 revision 2</button>
+  <button id="rerun">重新核对</button>
+</div>
+<p id="message" role="status"></p>
+<table>
+<thead><tr><th>记录</th><th>平台</th><th>账单</th><th>初步结果</th><th>处置</th></tr></thead>
+<tbody>
+<tr data-id="p201"><td>P-201</td><td>成功 ¥100</td><td>成功 ¥100</td><td class="state"></td><td><button class="dispose">查看</button></td></tr>
+<tr data-id="r40"><td>R-40</td><td>结果未知</td><td>退款 ¥40</td><td class="state"></td><td><button class="dispose">查看</button></td></tr>
+<tr data-id="p203"><td>P-203</td><td>无记录</td><td>成功 ¥80</td><td class="state"></td><td><button class="dispose">查看</button></td></tr>
+<tr data-id="r41"><td>R-41</td><td>退款 ¥40</td><td>退款 ¥50</td><td class="state"></td><td><button class="dispose">查看</button></td></tr>
+</tbody>
+</table>
+</section>
+<section id="detail">
+<h2>一项差异的证据</h2><p>选择上面的“查看”。不要因为金额相同就自动认领。</p>
+<div class="actions"><button id="confirm" hidden>追加带证据的确认</button><button id="dismiss" hidden>追加不匹配结论</button></div>
+</section>
+<footer>离线模拟。revision 2 只是新观察，不会擦除 revision 1；人工处置需要说明证据，不改变原始平台记录和账单行。</footer>
+</main>
+<script>
+const rows = [...document.querySelectorAll('tbody tr')], el=id=>document.getElementById(id);
+let revision=1, selected=null, resolved=new Set();
+function state(id) {
+  if (id==='p201') return ['匹配','match'];
+  if (resolved.has(id)) return ['已处置','resolved'];
+  if (revision===2 && id==='p203') return ['已确认归属','resolved'];
+  if (revision===2 && id==='r41') return ['已匹配 revision 2','resolved'];
+  return ['待核对','open'];
+}
+function draw(message) {
+  rows.forEach(row => {
+    const [label,kind]=state(row.dataset.id); row.dataset.state=kind;
+    row.querySelector('.state').textContent=label;
+  });
+  el('message').textContent=message;
+  el('confirm').hidden=selected!=='r40' || resolved.has('r40');
+  el('dismiss').hidden=selected!=='p203' || resolved.has('p203');
+}
+function select(id) {
+  selected=id;
+  const texts={
+    p201:'P-201 的身份、金额和状态一致，可以形成匹配结论。',
+    r40:'R-40 的账单证据可能确认退款成功，但还要核对商户、原支付和渠道退款号。',
+    p203:'P-203 只有渠道单边记录。先查归属，不能直接补成平台收入。',
+    r41:'R-41 的身份能对应，但金额不同。需要查看原始回执和账单 revision。'
+  };
+  el('detail').querySelector('p').textContent=texts[id];
+  draw('当前查看：'+id+'。证据还没有被人工处置。');
+}
+function run() { selected=null; draw(revision===1?'第一次核对：有三项需要调查。':'使用 revision 2 重新核对：仍保留第一次运行，当前结果来自新证据。'); }
+el('rev1').onclick=()=>{revision=1;run()};el('rev2').onclick=()=>{revision=2;run()};
+el('rerun').onclick=()=>{revision=2;run();el('message').textContent='已创建新的对账运行，不覆盖 revision 1 的差异和证据。'};
+rows.forEach(row=>row.querySelector('.dispose').onclick=()=>select(row.dataset.id));
+el('confirm').onclick=()=>{resolved.add('r40');draw('已追加 R-40 的人工确认事实。原来的结果未知记录仍保留。')};
+el('dismiss').onclick=()=>{resolved.add('p203');draw('已追加 P-203 的不匹配处置。原始账单行仍保留，未变成平台收入。')};
+el('reset').onclick=()=>{revision=1;selected=null;resolved.clear();run()};run();
+</script>
+</html>

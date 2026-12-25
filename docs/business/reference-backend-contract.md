@@ -2,7 +2,7 @@
 
 ## 1. 目的、适用范围与一致性要求
 
-本文冻结 `payment-product-template` 的框架无关后端业务契约。WOW 与 CAP4K 后续分别实现时，必须对相同命令、查询、状态、错误、排序和可观察副作用给出相同业务结果；路由、序列化适配、进程模型、框架和内部存储不属于契约。
+本文定义完整参考实现的后端业务契约。不同实现必须对相同命令、查询、状态、错误、排序和可观察副作用给出相同业务结果；路由、序列化适配、进程模型、框架和内部存储不属于契约。
 
 本文与 [Reference Learning Profile](reference-learning-profile.md) 共同构成学习版真源。Profile 规定范围、非目标与可配置的 `ReferencePolicy`，本文定义其对象、操作和业务效果；[生命周期](lifecycle.md) 只给出跨域推进视图；带编号的不变量以 [规则与不变量](rules.md) 为准，共同黑盒场景以 [Shared Backend Acceptance Scenarios](../acceptance/scenarios.md) 为准。
 

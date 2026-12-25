@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>充值没回音 · 小店手记 04</title>
+<style>
+* {box-sizing:border-box}
+body {max-width:960px; margin:auto; padding:4vh 4%; background:#f7f4eb; color:#173e37; font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+header,nav,.actions {display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+header {justify-content:space-between}
+h1 {font-size:clamp(26px,4vw,39px); margin:24px 0 0; line-height:1.3}
+h2 {font-size:18px; margin:0 0 10px}
+small,footer {color:#496761; font-size:14px}
+button {font:inherit; padding:9px 14px; color:inherit; background:white; border:1px solid #a5b9b4; border-radius:10px; cursor:pointer}
+button[aria-pressed=true],.primary {background:#175948; color:white}
+button:hover {box-shadow:0 0 0 2px #89b4aa}
+button:focus-visible {outline:3px solid #cb741f; outline-offset:3px}
+button:disabled {opacity:.55;cursor:default;box-shadow:none}
+.records {display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:18px 0}
+article,section {border-radius:16px; background:white; padding:20px}
+article:last-child {background:#113f39; color:white}
+strong {display:block;font-size:25px;line-height:1.4}
+#feedback {background:#fff4d5; padding:14px; border-left:4px solid #d69634}
+#journal {padding-left:24px;margin:0}
+footer {margin-top:18px}
+@media(max-width:660px){
+  .records {grid-template-columns:1fr; gap:6px}
+  article {padding:10px 14px}
+  article h2 {float:left; font-size:15px; margin:4px 10px 0 0}
+  strong {font-size:20px}
+  section {padding:14px}
+  button {padding:8px 10px}
+}
+</style>
+<header><b>小店手记　/　04</b><button id="reset">重置这张工单</button></header>
+<h1>「钱扣了，余额怎么还是 20？」</h1>
+<p>会员小林充值了 100 元，店铺没等到入账回复。三张工单开头一样，背后的经过不同。你来值班，先选一个动作。</p>
+<nav aria-label="切换独立情境">
+  <button data-case="missing">工单甲</button>
+  <button data-case="posted">工单乙</button>
+  <button data-case="pending">工单丙</button>
+</nav>
+<div class="records" aria-live="polite">
+  <article><h2>收款记录</h2><strong>¥ 100.00</strong>支付 P-92 已成功</article>
+  <article><h2>顾客看到的余额</h2><strong id="shown"></strong><span id="order"></span></article>
+  <article><h2>会员账 · R-017</h2><strong id="evidence"></strong><span id="detail"></span></article>
+</div>
+<section>
+  <h2>店员工作台</h2>
+  <div class="actions">
+    <button id="pay">再查支付号</button>
+    <button id="lookup" class="primary">查原充值单</button>
+    <button id="credit">按原单补入账</button>
+    <button id="refresh">更新店铺显示</button>
+  </div>
+  <p id="feedback" role="status"></p>
+  <div id="later" hidden>
+    <h2>原处理稍后有了结论</h2>
+    <p>模拟另一边的进展，不是店员替它做决定。选一条分支后再查原单。</p>
+    <button id="lateYes">原处理入账成功</button>
+    <button id="lateNo">原处理结束，未入账</button>
+  </div>
+  <details><summary>查看本次操作记录</summary><ol id="journal"></ol></details>
+</section>
+<footer>三个情境互相独立。假设期间没有其他消费或赠送。同单只入账一次是小店的教学假设，不是支付渠道的承诺。全部操作仅在本页模拟。</footer>
+<script>
+const el = id => document.getElementById(id);
+let scenario, ledger, evidence, updated;
+function start(choice) {
+  scenario = ledger = choice;
+  evidence = 'unseen';
+  updated = false;
+  document.querySelectorAll('[data-case]').forEach(b =>
+    b.setAttribute('aria-pressed', String(b.dataset.case === choice)));
+  el('journal').replaceChildren();
+  show('店铺只知道付款成功。你需要哪一边的记录，才能判断该不该补这 100 元？');
+}
+const labels = {
+  unseen: ['还没查', '不知道这张单是否入账'],
+  recheck: ['待复查', '原处理已结束，请重新查原单'],
+  pending: ['仍在处理', '尚无确定结果，不能直接补钱'],
+  missing: ['确认未入账', '原处理已结束，没有加钱'],
+  posted: ['已入账一次', 'R-017　+100 元']
+};
+function show(message) {
+  el('shown').textContent = updated ? '¥ 120.00' : '¥ 20.00';
+  el('order').textContent = updated ? '充值完成' : '充值结果待核对';
+  [el('evidence').textContent, el('detail').textContent] = labels[evidence];
+  el('later').hidden = evidence !== 'pending' || ledger !== 'pending';
+  el('feedback').textContent = message;
+  const li = document.createElement('li');
+  li.textContent = message;
+  el('journal').append(li);
+}
+function lookup() {
+  evidence = ledger;
+  const result = {
+    pending: '原处理还可能成功。保持待核对，看看下面两种后续结果。',
+    missing: '原处理已经结束，确认没有入账。可以沿原充值单补办，不要让顾客再付钱。',
+    posted: updated ? '会员账与店铺显示一致。' : '这张单已经加了 100 元。店铺需要更新显示，不是再加一笔。'
+  };
+  show(result[evidence]);
+}
+function credit() {
+  if (evidence === 'posted') return show('已拦住重复入账。若又加一次，20 + 100 + 100 就会变成 220 元。');
+  if (evidence !== 'missing') return show('还不能补。只有原处理已结束且明确没有入账，才有补办依据。');
+  ledger = evidence = 'posted';
+  show('已沿 R-017 补入账一次。顾客看到的仍是旧数字，试试更新店铺显示。');
+}
+function refresh() {
+  if (evidence !== 'posted') return show('还没有这张单的入账凭据。不能靠改显示把充值变成成功。');
+  updated = true;
+  show('完成：付款一次、入账一次、顾客看到 120 元。换一张工单，对比哪一步可以省掉。');
+}
+function finish(outcome) {
+  ledger = outcome;
+  evidence = 'recheck';
+  show('原处理已结束。店员还没有拿到新记录，请重新查询 R-017。');
+}
+el('pay').onclick = () => show('支付号 P-92 仍然显示成功。它证明钱付了，不能证明会员账已加钱。');
+el('lookup').onclick = lookup;
+el('credit').onclick = credit;
+el('refresh').onclick = refresh;
+el('lateYes').onclick = () => finish('posted');
+el('lateNo').onclick = () => finish('missing');
+el('reset').onclick = () => start(scenario);
+document.querySelectorAll('[data-case]').forEach(b => b.onclick = () => start(b.dataset.case));
+start('missing');
+</script>
+</html>

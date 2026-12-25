@@ -1,68 +1,27 @@
 # payment-product-template
 
-框架无关的支付参考项目学习版统一业务真源。本仓库只描述**业务应当如何运作**（范围、术语、规则、统一契约与可判定结果），不预设框架、数据库、传输协议或内部实现方式。后续参考后端应以同一份业务契约完成完整迭代，并用同一套黑盒场景验证业务观察结果。
+这是一份技术无关的支付产品需求模板。从商户遇到的具体问题开始，逐版写清楚**谁要做什么决定、依据是什么、怎样判断结果正确**。不同团队可以用不同的方式实现同一份需求。
 
-## 仓库结构（三层文档模型）
+## 当前需求：[第一笔收款](docs/iterations/01-first-sale.md)
 
-```
-docs/
-├── business/            # 层1：产品真源 —— 与任何框架无关的业务事实
-│   ├── overview.md      #    业务愿景、上下文边界与真源导航
-│   ├── reference-learning-profile.md
-│   │                    #    学习版范围、非目标、生产强化与 reference policy
-│   ├── reference-backend-contract.md
-│   │                    #    统一对象、命令、查询、流程和 API 语义
-│   ├── glossary.md      #    统一语言（业务术语表）
-│   ├── lifecycle.md     #    支付到结算生命周期（状态机与主路径）
-│   └── rules.md         #    业务规则与不变量（PAY-BR-*）
-├── acceptance/          # 层1：业务断言
-│   └── scenarios.md     #    Shared Backend Acceptance Scenarios（PAY-AC-*，Given/When/Then）
-├── traceability.yaml    # 层2：追踪矩阵 —— BR↔AC 机器可读映射与状态
-└── templates/           # 层3：框架投影模板 —— 由验证方实例化
-    ├── framework-projection.md
-    ├── acceptance-guide.md
-    └── test-evidence-catalog.md
-```
+一份软件卖 100 元。顾客说已经付了，店主只看到了「已受理」。现在能发授权码吗？如果随后收到一条金额为 80 元的成功消息呢？
 
-各层职责：
+先用这一笔订单走完收款、查询和交付判断。想自己试一次，可以打开[收款练习](docs/journeys/first-payment.html)。下一版做什么，等实际走过流程再决定。
 
-| 层 | 谁维护 | 是否随框架变化 |
-|---|---|---|
-| 产品真源层 | 模板维护者 | 否（业务演进时才变更） |
-| 追踪层 | 模板维护者维护映射；后续参考后端在审查证据后受控更新状态 | 仅状态列 |
-| 框架投影层 | 框架验证方 | 是（每个框架一份实例化副本） |
+## 按需要查阅
 
-## 如何用本模板验证后端实现
+| 我想知道 | 去哪里看 |
+|---|---|
+| 这次要交付什么，怎样验收？ | [需求迭代](docs/iterations/README.md)只列已选定的问题。 |
+| 怎样从上一版实现走到下一版需求？ | [双仓迭代约定](CONTRIBUTING.md#双仓迭代约定)说明选题、实现、回归、复盘和合并顺序。 |
+| 支付业务为什么会变复杂？ | [商户故事与练习](docs/journeys/README.md)提供例子，故事顺序不代表版本计划。 |
+| 哪些约束在不同实现中都成立？ | [业务总览](docs/business/overview.md)说明责任边界；[术语](docs/business/glossary.md)、[生命周期](docs/business/lifecycle.md)和[规则](docs/business/rules.md)给出判断依据。 |
+| 怎么核对业务结果？ | [验收场景](docs/acceptance/scenarios.md)列出前提、动作和结果；[追踪矩阵](docs/traceability.yaml)关联规则与场景。 |
 
-1. **理解契约**：先阅读 [Reference Learning Profile](docs/business/reference-learning-profile.md) 和 [Reference Backend Contract](docs/business/reference-backend-contract.md)，确认学习版范围、非目标、policy 和统一语义；
-2. **实现**：按 `docs/business/` 的规则、生命周期和契约实现完整业务能力，不以现有实现或能力交集缩减范围；
-3. **投影**：复制 [框架实现投影模板](docs/templates/framework-projection.md)，逐条填写该后端中领域概念、流程入口、技术投影和未完成边界；
-4. **验收**：以 [Shared Backend Acceptance Scenarios](docs/acceptance/scenarios.md) 的相同 `PAY-AC-*`、fixture、reference policy 和逻辑时钟执行黑盒验收；复制 [人工验收指南模板](docs/templates/acceptance-guide.md) 与 [测试证据目录模板](docs/templates/test-evidence-catalog.md) 记录证据；
-5. **追踪**：本模板当前所有 `docs/traceability.yaml` 条目保持 `planned`。文档冻结或单个后端本地运行都不构成已实现声明；实现证据应在对应验证环境中审查后，才按受控流程更新状态。
+## 验收完整参考实现时
 
-多个后端实现的结果可以在各自投影文档间横向对比，从而评估不同技术方案在同一套业务约束下的表达力、成本与缺口。
+[学习版范围](docs/business/reference-learning-profile.md)和[后端契约](docs/business/reference-backend-contract.md)定义从支付到结算的完整参考标准，便于不同实现用相同输入对照结果。**完整验收范围不是当前迭代的任务单。**
 
-## 编号约定
+实现方可将[投影、验收与证据模板](docs/templates/)复制到自己的仓库，记录技术选择、界面、验证证据和复盘。若发现业务规则需要改变，按[贡献指南](CONTRIBUTING.md)更新业务真源，不能只改某一版的说明。
 
-- `PAY-BR-*`：业务规则（Business Rule），见 [rules.md](docs/business/rules.md)；
-- `PAY-AC-*`：验收场景（Acceptance Case），见 [scenarios.md](docs/acceptance/scenarios.md)；
-- `PAY-CP-*`：框架实现投影条目（Capability Projection），由验证方在投影文档中定义；
-- `PAY-EV-*`：测试证据条目（Evidence），由验证方在证据目录中定义。
-
-编号一经发布不复用；规则失效时保留编号并标注替代关系。编号到状态的权威映射见 [traceability.yaml](docs/traceability.yaml)。
-
-## 文档导航
-
-- [Reference Learning Profile](docs/business/reference-learning-profile.md) —— 学习版范围与本地 policy
-- [Reference Backend Contract](docs/business/reference-backend-contract.md) —— 统一领域与 API 语义
-- [业务总览](docs/business/overview.md) —— 业务愿景和文档地图
-- [统一语言](docs/business/glossary.md)
-- [支付到结算生命周期](docs/business/lifecycle.md)
-- [业务规则与不变量](docs/business/rules.md)
-- [Shared Backend Acceptance Scenarios](docs/acceptance/scenarios.md)
-- [需求追踪矩阵](docs/traceability.yaml)
-- [框架投影 / 验收指南 / 证据目录模板](docs/templates/)
-
-## 参与贡献
-
-变更流程、提交信息格式与分支策略见 [CONTRIBUTING.md](CONTRIBUTING.md)；版本记录见 [CHANGELOG.md](CHANGELOG.md)。本仓库以 [MIT](LICENSE) 协议开源。
+[更新日志](CHANGELOG.md) · [MIT 许可证](LICENSE)
