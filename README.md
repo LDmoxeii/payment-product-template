@@ -2,11 +2,11 @@
 
 这是一份技术无关的支付产品需求模板。从商户遇到的具体问题开始，逐版写清楚**谁要做什么决定、依据是什么、怎样判断结果正确**。不同团队可以用不同的方式实现同一份需求。
 
-## 当前需求：[第一笔收款](docs/iterations/01-first-sale.md)
+## 从[第一笔收款](docs/iterations/01-first-sale.md)开始
 
 一份软件卖 100 元。顾客说已经付了，店主只看到了「已受理」。现在能发授权码吗？如果随后收到一条金额为 80 元的成功消息呢？
 
-先用这一笔订单走完收款、查询和交付判断。想自己试一次，可以打开[收款练习](docs/journeys/first-payment.html)。下一版做什么，等实际走过流程再决定。
+打开[收款练习](docs/journeys/first-payment.html)走完收款、查询和交付判断。再试试[店铺断网](docs/iterations/02-missing-notice.md)：平台已经收足款，店里却没收到消息。后续问题按[需求迭代](docs/iterations/README.md)逐版查阅。
 
 ## 按需要查阅
 
