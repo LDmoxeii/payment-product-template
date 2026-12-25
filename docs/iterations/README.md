@@ -15,6 +15,7 @@
 | [11 · 昨天的钱包账能核完吗](11-reconciliation-run.md) | 哪次核对结果有效，还有哪些交易要查？ |
 | [12 · 这项差异能结案吗](12-difference-review.md) | 新证据足够解除哪一项阻断，哪些还要查？ |
 | [13 · 本期能结多少钱](13-settlement-preparation.md) | 哪些收退和费用算进净额，哪些还要等？ |
+| [14 · 这份结算单还能确认吗](14-settlement-confirmation.md) | 可以签下刚才核过的构成，还是要退回核对？ |
 
 ## 怎么走到下一版
 
