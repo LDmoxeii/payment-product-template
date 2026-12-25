@@ -16,6 +16,7 @@
 | [12 · 这项差异能结案吗](12-difference-review.md) | 新证据足够解除哪一项阻断，哪些还要查？ |
 | [13 · 本期能结多少钱](13-settlement-preparation.md) | 哪些收退和费用算进净额，哪些还要等？ |
 | [14 · 这份结算单还能确认吗](14-settlement-confirmation.md) | 可以签下刚才核过的构成，还是要退回核对？ |
+| [15 · 旧单不能签，怎么重开](15-settlement-replacement.md) | 哪张单作废了，哪张替代单能重新核对？ |
 
 ## 怎么走到下一版
 
