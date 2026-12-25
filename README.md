@@ -13,6 +13,7 @@
 | 我想知道 | 去哪里看 |
 |---|---|
 | 这次要交付什么，怎样验收？ | [需求迭代](docs/iterations/README.md)只列已选定的问题。 |
+| 怎样从上一版实现走到下一版需求？ | [双仓迭代约定](CONTRIBUTING.md#双仓迭代约定)说明选题、实现、回归、复盘和合并顺序。 |
 | 支付业务为什么会变复杂？ | [商户故事与练习](docs/journeys/README.md)提供例子，故事顺序不代表版本计划。 |
 | 哪些约束在不同实现中都成立？ | [业务总览](docs/business/overview.md)说明责任边界；[术语](docs/business/glossary.md)、[生命周期](docs/business/lifecycle.md)和[规则](docs/business/rules.md)给出判断依据。 |
 | 怎么核对业务结果？ | [验收场景](docs/acceptance/scenarios.md)列出前提、动作和结果；[追踪矩阵](docs/traceability.yaml)关联规则与场景。 |
