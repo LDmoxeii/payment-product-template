@@ -54,6 +54,7 @@
 | [50 · 同额结算迟到回报](50-merchant-execution-review.md) | 两家店都超时后，分店能只认本店原执行吗？ |
 | [51 · 账单观察黑盒](51-bill-observation-blackbox.md) | 交班时能沿原回执继续查账单吗？ |
 | [52 · 更正单补了退款](52-corrected-bill-run.md) | 最后重核的是旧版，40 元退款还要追查吗？ |
+| [53 · 两人同时退货](53-refund-admission.md) | 只剩 60 元，哪笔 40 元申请能答应？ |
 
 ## 怎么走到下一版
 
