@@ -52,6 +52,7 @@
 | [48 · 分店独立准备结算](48-merchant-settlements.md) | 分店解除差异后，能独立签下 99.40 元吗？ |
 | [49 · 调价前后两张同额单](49-merchant-fee-change.md) | 费率涨了，返还还发了两遍，分店今天仍能签 99.40 元吗？ |
 | [50 · 同额结算迟到回报](50-merchant-execution-review.md) | 两家店都超时后，分店能只认本店原执行吗？ |
+| [51 · 账单观察黑盒](51-bill-observation-blackbox.md) | 交班时能沿原回执继续查账单吗？ |
 
 ## 怎么走到下一版
 
