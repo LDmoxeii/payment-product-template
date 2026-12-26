@@ -53,6 +53,7 @@
 | [49 · 调价前后两张同额单](49-merchant-fee-change.md) | 费率涨了，返还还发了两遍，分店今天仍能签 99.40 元吗？ |
 | [50 · 同额结算迟到回报](50-merchant-execution-review.md) | 两家店都超时后，分店能只认本店原执行吗？ |
 | [51 · 账单观察黑盒](51-bill-observation-blackbox.md) | 交班时能沿原回执继续查账单吗？ |
+| [52 · 更正单补了退款](52-corrected-bill-run.md) | 最后重核的是旧版，40 元退款还要追查吗？ |
 
 ## 怎么走到下一版
 
